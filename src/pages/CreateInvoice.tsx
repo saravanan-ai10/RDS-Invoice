@@ -84,9 +84,10 @@ Should the terms and Conditions are acceptable,    Pls sign  and stamp the space
       ...s,
       quantity: Number(s.quantity),
       unit_price: Number(s.unit_price),
-      total: Number(s.total)
+      total: Number(s.total),
+      unit_type: s.unit_type || ""
     })) : [
-      { description: "", quantity: 1, unit_price: 0, total: 0 }
+      { description: "", quantity: 1, unit_price: 0, total: 0, unit_type: "" }
     ],
     status: editInvoice?.status || 'pending'
   });
@@ -168,7 +169,7 @@ Should the terms and Conditions are acceptable,    Pls sign  and stamp the space
   const addService = () => {
     setFormData({
       ...formData,
-      services: [...formData.services, { description: "", quantity: 1, unit_price: 0, total: 0 }]
+      services: [...formData.services, { description: "", quantity: 1, unit_price: 0, total: 0, unit_type: "" }]
     });
   };
 
@@ -531,7 +532,9 @@ Should the terms and Conditions are acceptable,    Pls sign  and stamp the space
                       </div>
                       <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-3">
                         <div className="space-y-1.5 flex-1 min-w-[30%]">
-                          <Label className="text-xs sm:text-sm">Qty / Pax</Label>
+                          <Label className="text-xs sm:text-sm">
+                            {service.unit_type === 'hour' ? 'Hours' : service.unit_type === 'day' ? 'Days' : service.unit_type === 'month' ? 'Months' : 'Qty / Pax'}
+                          </Label>
                           <Input 
                             type="number" 
                             min="1"
@@ -542,13 +545,25 @@ Should the terms and Conditions are acceptable,    Pls sign  and stamp the space
                         </div>
                         <div className="space-y-1.5 flex-1 min-w-[40%]">
                           <Label className="text-xs sm:text-sm truncate">Unit Price ($)</Label>
-                          <Input 
-                            type="number"
-                            min="0"
-                            value={service.unit_price || ''}
-                            onChange={e => updateService(index, 'unit_price', e.target.value)}
-                            className="w-full px-2"
-                          />
+                          <div className="flex gap-1">
+                            <Input 
+                              type="number"
+                              min="0"
+                              value={service.unit_price || ''}
+                              onChange={e => updateService(index, 'unit_price', e.target.value)}
+                              className="w-full px-2"
+                            />
+                            <select
+                              className="h-10 border border-input rounded-md px-2 text-sm bg-white min-w-[80px] outline-none"
+                              value={service.unit_type || ''}
+                              onChange={e => updateService(index, 'unit_type', e.target.value)}
+                            >
+                              <option value="">None</option>
+                              <option value="hour">/ Hour</option>
+                              <option value="day">/ Day</option>
+                              <option value="month">/ Month</option>
+                            </select>
+                          </div>
                         </div>
                         <div className="space-y-1.5 w-full sm:col-span-1">
                           <Label className="text-xs sm:text-sm">Total ($)</Label>

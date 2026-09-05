@@ -7,6 +7,7 @@ interface Service {
   quantity: number;
   unit_price: number;
   total: number;
+  unit_type?: string;
 }
 
 interface InvoiceData {
@@ -123,7 +124,10 @@ export default function InvoicePreview({ data, previewRef }: { data: InvoiceData
                   <td className="p-2 py-3 text-black font-semibold">{String(index + 1).padStart(2, '0')}</td>
                   <td className="p-2 py-3 font-semibold text-black break-words">{item.description || '-'}</td>
                   <td className="p-2 py-3 text-right text-black font-semibold">{item.quantity}</td>
-                  <td className="p-2 py-3 text-right text-black font-semibold">{Number(item.unit_price).toFixed(2)}</td>
+                  <td className="p-2 py-3 text-right text-black font-semibold">
+                    {Number(item.unit_price).toFixed(2)}
+                    {item.unit_type === 'hour' ? ' / hr' : item.unit_type === 'day' ? ' / day' : item.unit_type === 'month' ? ' / mth' : ''}
+                  </td>
                   <td className="p-2 py-3 text-right text-black font-bold">{Number(item.total).toFixed(2)}</td>
                 </tr>
               ))
