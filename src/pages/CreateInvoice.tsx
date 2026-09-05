@@ -540,21 +540,21 @@ Should the terms and Conditions are acceptable,    Pls sign  and stamp the space
                             min="1"
                             value={service.quantity || ''}
                             onChange={e => updateService(index, 'quantity', e.target.value)}
-                            className="w-full px-2"
+                            className="w-full px-2 h-10"
                           />
                         </div>
                         <div className="space-y-1.5 flex-1 min-w-[40%]">
                           <Label className="text-xs sm:text-sm truncate">Unit Price ($)</Label>
-                          <div className="flex gap-1">
+                          <div className="flex gap-2">
                             <Input 
                               type="number"
                               min="0"
                               value={service.unit_price || ''}
                               onChange={e => updateService(index, 'unit_price', e.target.value)}
-                              className="w-full px-2"
+                              className="w-full px-2 h-10 flex-1 min-w-[60px]"
                             />
                             <select
-                              className="h-10 border border-input rounded-md px-2 text-sm bg-white min-w-[80px] outline-none"
+                              className="h-10 border border-input rounded-md px-2 text-sm bg-white w-[90px] shrink-0 outline-none"
                               value={service.unit_type || ''}
                               onChange={e => updateService(index, 'unit_type', e.target.value)}
                             >
