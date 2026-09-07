@@ -114,7 +114,9 @@ export default function InvoicePreview({ data, previewRef }: { data: InvoiceData
               <th className="p-2 text-left">Description</th>
               <th className="p-2 text-right w-16">Qty</th>
               <th className="p-2 text-right w-24">Price (SGD)</th>
-              <th className="p-2 text-right w-24">Total (SGD)</th>
+              {data.type !== 'quotation' && (
+                <th className="p-2 text-right w-24">Total (SGD)</th>
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -128,12 +130,14 @@ export default function InvoicePreview({ data, previewRef }: { data: InvoiceData
                     {Number(item.unit_price).toFixed(2)}
                     {item.unit_type === 'hour' ? ' / hr' : item.unit_type === 'day' ? ' / day' : item.unit_type === 'month' ? ' / mth' : ''}
                   </td>
-                  <td className="p-2 py-3 text-right text-black font-bold">{Number(item.total).toFixed(2)}</td>
+                  {data.type !== 'quotation' && (
+                    <td className="p-2 py-3 text-right text-black font-bold">{Number(item.total).toFixed(2)}</td>
+                  )}
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={5} className="py-6 text-center text-black">
+                <td colSpan={data.type === 'quotation' ? 4 : 5} className="py-6 text-center text-black">
                   No services added.
                 </td>
               </tr>
@@ -143,24 +147,26 @@ export default function InvoicePreview({ data, previewRef }: { data: InvoiceData
       </div>
 
       {/* Totals Section */}
-      <div className="flex justify-end pt-4 border-t border-slate-200 mt-4 shrink-0">
-        <div className="w-48 space-y-2">
-          <div className="flex justify-between">
-            <span className="text-black font-bold uppercase">Subtotal</span>
-            <span className="font-mono text-black">{data.subtotal.toFixed(2)}</span>
-          </div>
-          {data.gst_enabled && (
+      {data.type !== 'quotation' && (
+        <div className="flex justify-end pt-4 border-t border-slate-200 mt-4 shrink-0">
+          <div className="w-48 space-y-2">
             <div className="flex justify-between">
-              <span className="text-black font-bold uppercase">GST ({profile?.gst_percentage || 9}%)</span>
-              <span className="font-mono text-black">{data.gst_amount.toFixed(2)}</span>
+              <span className="text-black font-bold uppercase">Subtotal</span>
+              <span className="font-mono text-black">{data.subtotal.toFixed(2)}</span>
             </div>
-          )}
-          <div className="flex justify-between pt-2 border-t border-black mt-2">
-            <span className="text-blue-900 font-black text-sm uppercase">Grand Total</span>
-            <span className="text-blue-900 font-black text-sm font-mono underline">SGD {data.total_amount.toFixed(2)}</span>
+            {data.gst_enabled && (
+              <div className="flex justify-between">
+                <span className="text-black font-bold uppercase">GST ({profile?.gst_percentage || 9}%)</span>
+                <span className="font-mono text-black">{data.gst_amount.toFixed(2)}</span>
+              </div>
+            )}
+            <div className="flex justify-between pt-2 border-t border-black mt-2">
+              <span className="text-blue-900 font-black text-sm uppercase">Grand Total</span>
+              <span className="text-blue-900 font-black text-sm font-mono underline">SGD {data.total_amount.toFixed(2)}</span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Spacer to push footer to bottom */}
       <div className="flex-1 min-h-[32px]"></div>
