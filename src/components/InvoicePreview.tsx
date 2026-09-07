@@ -114,9 +114,7 @@ export default function InvoicePreview({ data, previewRef }: { data: InvoiceData
               <th className="p-2 text-left">Description</th>
               <th className="p-2 text-right w-16">Qty</th>
               <th className="p-2 text-right w-24">Price (SGD)</th>
-              {data.type !== 'quotation' && (
-                <th className="p-2 text-right w-24">Total (SGD)</th>
-              )}
+              <th className="p-2 text-right w-24">Total (SGD)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -130,14 +128,12 @@ export default function InvoicePreview({ data, previewRef }: { data: InvoiceData
                     {Number(item.unit_price).toFixed(2)}
                     {item.unit_type === 'hour' ? ' / hr' : item.unit_type === 'day' ? ' / day' : item.unit_type === 'month' ? ' / mth' : ''}
                   </td>
-                  {data.type !== 'quotation' && (
-                    <td className="p-2 py-3 text-right text-black font-bold">{Number(item.total).toFixed(2)}</td>
-                  )}
+                  <td className="p-2 py-3 text-right text-black font-bold">{Number(item.total).toFixed(2)}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={data.type === 'quotation' ? 4 : 5} className="py-6 text-center text-black">
+                <td colSpan={5} className="py-6 text-center text-black">
                   No services added.
                 </td>
               </tr>
